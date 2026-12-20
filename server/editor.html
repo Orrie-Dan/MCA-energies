@@ -1,0 +1,82 @@
+﻿<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MCA Energies · Content editor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf1f8;font:16px/1.45 system-ui;color:#071b55}main,header div{width:min(1100px,94%);margin:auto}header{background:white;padding:20px 0}header div,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header b{margin-right:auto}button,select,input,textarea{font:inherit;padding:10px;border:1px solid #98a5bf;border-radius:5px;background:white;color:#071b55}button{cursor:pointer}button:hover,button.primary{background:#0b2e8d;color:white}button:disabled{opacity:.6}section,details{background:white;padding:24px;margin:20px 0}textarea,select{display:block;width:100%;margin:6px 0 18px}textarea{min-height:88px;resize:vertical}summary{font-weight:650;cursor:pointer}label{display:block;margin:12px 0;overflow-wrap:anywhere}.columns{display:grid;grid-template-columns:1fr 1fr;gap:24px}.actions{background:#071b55;color:white;padding:14px;position:sticky;top:0}a{color:#0b2e8d}input{max-width:100%}img{width:min(360px,100%);display:block;margin:20px 0}small{display:block}#status{font-size:14px}h2{margin-top:0}@media(max-width:650px){.columns{grid-template-columns:1fr}.actions{position:static}}
+</style>
+<header><div><b>MCA Energies / Content editor</b><a href="http://127.0.0.1:3199/en/" target="_blank">Draft site ↗</a><a href="http://127.0.0.1:3196/en/" target="_blank">Local review site ↗</a></div></header>
+<main>
+<h1>Website content</h1><p>Local workspace only. Publishing updates the review site on this computer. French text requires a native writer.</p>
+<div class="actions"><button data-action="save">Save draft</button><button data-action="preview">Build preview</button><button data-action="publish">Publish locally</button><span id="status" role="status"></span></div>
+<section><h2>Equipment</h2><select aria-label="Choose equipment" id="item"></select><div id="fields" class="columns"></div>
+<label>Replace photo · JPEG, PNG or WebP, up to 8 MB<input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><img id="thumb" alt="Selected equipment"><small>Photos are cropped to 760 × 504. Update the image description in both languages.</small></section>
+<section><h2>French copy</h2><p id="count"></p><div id="translations"></div></section>
+<details><summary>PDF inventory</summary><p>Only verified documents appear on the website.</p><ul id="docs"></ul></details>
+<details><summary>Revision history</summary><select id="versions" aria-label="Previous versions"></select><button id="restore">Load revision into draft</button></details>
+</main>
+<script type="module">
+const $=id=>document.getElementById(id)
+const {data,revision,strings,cards,docs,history}=await fetch('/data').then(r=>r.json())
+let busy=false
+function element(parent,tag,text=''){const n=document.createElement(tag);n.textContent=text;parent.append(n);return n}
+function field(parent,label,obj,key,fallback=''){
+ const el=element(element(parent,'label',label),'textarea')
+ el.value=obj[key]??fallback
+ el.oninput=()=>{obj[key]=el.value;$('status').textContent='Unsaved changes';count()}
+ // A blank field never replaces existing text, so put the text back.
+ const before=obj[key]
+ el.onchange=()=>{
+  if(el.value.trim()||!(before??fallback))return
+  if(before===undefined)delete obj[key];else obj[key]=before
+  el.value=before??fallback
+  $('status').textContent='Blank fields keep their existing text'
+  count()
+ }
+}
+function count(){$('count').textContent=Object.keys(strings).filter(k=>data.fr[k]?.trim()).length+' of '+Object.keys(strings).length+' shared and page strings entered. Equipment copy is edited above.'}
+function show(){
+ const p=cards.find(c=>c.id===$('item').value)
+ const v=data.cards[p.id]??={en:{},fr:{}}
+ $('fields').replaceChildren()
+ for(const l of ['en','fr']){
+  const div=element($('fields'),'div')
+  element(div,'h3',l==='en'?'English':'French')
+  for(const k of ['name','application','alt'])field(div,k==='alt'?'Image description':k==='name'?'Product name':'Application',v[l],k,l==='en'?p[k]:'')
+ }
+ $('thumb').src='/photo/'+(data.images[p.id]||p.image)
+ $('photo').value=''
+}
+for(const p of cards)$('item').add(new Option(p.name,p.id))
+$('item').onchange=show
+show()
+count()
+for(const group of new Set(Object.values(strings))){
+ const box=element($('translations'),'details')
+ element(box,'summary',group)
+ for(const key of Object.keys(strings).filter(k=>strings[k]===group))field(box,key,data.fr,key)
+}
+for(const key of docs)element($('docs'),'li',key+' · '+(data.documents[key]?.approved?'Marked approved':'Pending'))
+for(const h of history)$('versions').add(new Option(new Date(Number(h.split('.')[0])).toLocaleString(),h))
+async function post(action,payload){
+ if(busy)return
+ busy=true
+ document.querySelectorAll('button,textarea,input,select').forEach(e=>e.disabled=true)
+ $('status').textContent='Working…'
+ try{
+  const res=await fetch('/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+  const result=await res.json()
+  if(!res.ok)throw Error(result.error)
+  $('status').textContent=({save:'Draft saved',preview:'Draft site is ready',publish:'Published locally',photo:'Photo ready. Save your draft.',restore:'Draft restored'})[action]
+  if(action==='publish'||action==='restore')location.reload()
+  return result
+ }catch(e){$('status').textContent=e.message}finally{busy=false;document.querySelectorAll('button,textarea,input,select').forEach(e=>e.disabled=false)}
+}
+$('photo').onchange=()=>{
+ const file=$('photo').files[0]
+ if(!file)return
+ if(file.size>8388608){$('status').textContent='File too large';return}
+ const reader=new FileReader(),id=$('item').value
+ reader.onload=async()=>{const r=await post('photo',{photo:reader.result.split(',')[1]});if(r){data.images[id]=r.image;show()}}
+ reader.readAsDataURL(file)
+}
+for(const b of document.querySelectorAll('[data-action]'))b.onclick=()=>post(b.dataset.action,{...data,revision})
+$('restore').onclick=()=>{if($('versions').value&&confirm('Replace the current draft with this revision?'))post('restore',{version:$('versions').value})}
+</script></html>

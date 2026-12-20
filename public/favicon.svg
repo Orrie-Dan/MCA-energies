@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="MCA Energies">
+<title>MCA Energies</title>
+<rect width="512" height="512" rx="96" fill="#0B2E8D"/>
+<g transform="translate(70 190.5) scale(0.22565)"><path fill="#FFFFFF" fill-rule="evenodd" d="M0 0L84 0L272 156.8L460 0L544 0L544 282L464 282L464 98L272 258L80 98L80 282L0 282ZM1068 0L696 0A80 80 0 0 0 616 80L616 202A80 80 0 0 0 696 282L1068 282L1068 204L708 204A12 12 0 0 1 696 192L696 90A12 12 0 0 1 708 78L1068 78ZM1107.5 282L1326 0L1430 0L1648.6 282L1556.6 282L1530.2 248L1273.8 248L1320.3 188L1483.7 188L1378 51.6L1199.5 282Z"/></g>
+<rect x="226.5" y="300.1" width="21.4" height="21.4" rx="5.1" fill="#FFFFFF"/>
+<rect x="264.0" y="300.1" width="21.4" height="21.4" rx="5.1" fill="#E31C28"/>
+</svg>
