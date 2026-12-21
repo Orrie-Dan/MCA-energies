@@ -8,7 +8,8 @@ export function generateMetadata({params}:PageProps) {
 
 export default function About({params}:PageProps) {
   const {locale,t,base,items,words} = local(params.locale)
-  return <div className="mca-inner"><div className="wrap inner">
+  return <div className="mca-inner ip-about">
+    <a className="ip-brand" href={base}><img src="/reversed.svg" alt="MCA Energies"/></a><div className="wrap inner">
     <section className="intro split">
       <div>
         <a href={base}>{t("Home")}</a> / {t("About")}
@@ -19,7 +20,7 @@ export default function About({params}:PageProps) {
       <img src="/engineering.webp" alt={t("Engineers checking plans at a power plant construction site")} />
     </section>
     <section className="split line">
-      <h2>{t("Planning for the life of a plant")}</h2>
+      <div><h2>{t("Planning for the life of a plant")}</h2><img loading="lazy" src="/service.webp" alt=""/></div>
       <div>
         <h3>{t("Reliable supply")}</h3>
         <p>{t("We start with the demand at the site, the fuel available and the connection to the grid. These determine which engines, solar systems or batteries fit the project.")}</p>

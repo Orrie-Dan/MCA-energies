@@ -12,7 +12,8 @@ export function generateMetadata({params}:PageProps) {
 export default function Contact({params}:PageProps) {
   const {locale,t,base,items,words} = local(params.locale)
   const options = items.map(({id,name})=>({id,name}))
-  return <div className="mca-inner"><div className="wrap inner">
+  return <div className="mca-inner ip-contact">
+    <a className="ip-brand" href={base}><img src="/reversed.svg" alt="MCA Energies"/></a><div className="wrap inner">
     <section className="split contactIntro">
       <div>
         <a href={base}>{t("Home")}</a> / {t("Contact")}

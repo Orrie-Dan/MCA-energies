@@ -10,7 +10,8 @@ export function generateMetadata({params}:PageProps) {
 
 export default function Solutions({params}:PageProps) {
   const {locale,t,base,items,words} = local(params.locale)
-  return <div className="mca-inner"><>
+  return <div className="mca-inner ip-solutions">
+    <a className="ip-brand" href={base}><img src="/reversed.svg" alt="MCA Energies"/></a><>
     <div className="wrap inner">
       <section className="split intro">
         <div>

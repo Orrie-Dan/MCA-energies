@@ -15,7 +15,7 @@ export function SectionFlow() {
   const pathname = usePathname()
   useEffect(() => {
     const media = matchMedia('(prefers-reduced-motion: reduce)')
-    if (media.matches) return
+    if (media.matches || document.querySelector('.mca-inner')) return
     const sections = Array.from(document.querySelectorAll<HTMLElement>(SECTIONS))
     const stopEffects = setupEffects()
     const footer = document.querySelector<HTMLElement>('#__next footer')

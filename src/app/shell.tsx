@@ -23,7 +23,7 @@ export function LocaleLink({locale,bilingual}:{locale:Locale;bilingual:boolean})
      window.removeEventListener('equipment-change',sync)
    }
  },[locale,pathname])
- return <span className="locale">{bilingual ? <a hrefLang={other} lang={other} aria-label={other==='fr'?'Français':'English'} href={href} onClick={e=>{e.currentTarget.href=paired()}}>{other.toUpperCase()}</a>:locale.toUpperCase()}</span>
+ return <span className="locale">{bilingual ? <a hrefLang={other} lang={other} aria-label={other==='fr'?'FR - Français':'EN - English'} href={href} onClick={e=>{e.currentTarget.href=paired()}}>{other.toUpperCase()}</a>:locale.toUpperCase()}</span>
 }
 
 export function Navigation(){

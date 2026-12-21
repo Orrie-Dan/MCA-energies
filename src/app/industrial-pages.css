@@ -1,0 +1,101 @@
+/* Interior pages share the industrial homepage's measure, colour and type scale. */
+.mca-inner {
+ --gutter:max(6vw,(100vw - 1480px)/2);
+ --space:clamp(56px,6vw,110px);
+ --ink:#061431;
+ position:relative;background:#e0e6ed;color:var(--ink);
+ font:400 clamp(17px,1.28vw,21px)/1.52 var(--font-body);
+}
+.mca-inner .ip-brand {position:absolute;left:var(--gutter);top:32px;width:180px;z-index:1}
+.ip-brand img {display:block;width:100%}
+.mca-inner .wrap:is(.inner,.equipment) {padding:0}
+.mca-inner :is(.intro,.contactIntro,.ip-mast,.line,.story) {
+ margin:0 calc(-1 * var(--gutter));padding:var(--space) var(--gutter);border:0;
+}
+.mca-inner :is(.intro,.contactIntro,.ip-mast) {
+ color:white;background:var(--ink);padding-top:clamp(134px,11vw,195px);
+}
+.mca-inner :is(.intro,.contactIntro,.ip-mast) a {color:white;font-weight:600}
+.mca-inner :is(.intro,.contactIntro,.ip-mast) a:hover {text-decoration:underline}
+.mca-inner :is(.intro,.contactIntro,.ip-mast) p {color:#e1e9f6;max-width:42ch}
+.mca-inner .wrap h1,.mca-inner :is(.line,.story,#delivery) h2,.mca-inner .line h3,.mca-inner .eq-page .eq-name {
+ font:500 clamp(42px,5.65vw,96px)/1.04 var(--font-002);letter-spacing:-.05em;text-wrap:balance;overflow-wrap:anywhere
+}
+.mca-inner .wrap h1 {margin:26px 0}
+.mca-inner :is(.line,.story,#delivery) h2 {font-size:clamp(34px,3.85vw,66px)}
+.mca-inner .line h3 {font-size:clamp(24px,2vw,34px);letter-spacing:-.035em;margin-bottom:14px}
+.mca-inner .line p+h3 {padding-top:24px;border-top:1px solid #acb8c8}
+.mca-inner .action {border-radius:3px}
+.mca-inner .intro .primary {background:white;color:var(--ink)}
+.mca-inner .split>* {min-width:0}
+.mca-inner .split+.split {margin-top:0}
+.mca-inner :focus-visible {outline:3px solid #ff8649;outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
+.mca-inner :is(section[id],.eq-row[id]) {scroll-margin-top:88px}
+.ip-about .intro>img {width:calc(100% + var(--gutter));height:100%;min-height:370px;object-position:32% center}
+.ip-about .line img {margin-top:40px}
+.ip-about #offices,.ip-solutions .mist {background:var(--mca-blue);color:white}
+.ip-about #offices h3 {padding-top:20px;border-top:1px solid #ffffff70}
+.ip-solutions .intro {align-items:start}
+.ip-solutions .intro>div:after {
+ content:"";display:block;margin-top:38px;aspect-ratio:1.9;background:url(/plant.webp) center 60%/cover
+}
+.ip-solutions .index a {border-color:#ffffff50;font-size:clamp(17px,1.38vw,24px)}
+.ip-solutions .story:nth-child(even) {background:#f4f6f8}
+.ip-solutions .story>div>b {color:var(--mca-blue);font:600 14px var(--font-002);letter-spacing:.12em}
+.ip-solutions .story h2 {font-size:clamp(31px,3.35vw,60px)}
+.ip-solutions .model {border-color:#ffffff60}
+.ip-solutions .model span {flex:1}
+.ip-solutions .bp {min-width:0}
+.ip-equipment {padding-bottom:var(--space);background:#f1f4f7}
+.ip-equipment .eq-page {--eq-open:.32s}
+.ip-mast {position:relative}
+.ip-equipment .ip-mast .eq-intro {display:block;width:47%;margin:0}
+.ip-mast img {position:absolute;right:var(--gutter);top:55%;transform:translateY(-50%);width:min(44%,740px);max-height:65%;object-fit:contain}
+.ip-equipment .eq-page .eq-name {font-size:clamp(24px,2.85vw,50px);letter-spacing:-.035em}
+.ip-equipment .eq-page .notice {margin:26px 0}
+.ip-equipment .eq-page .eq-heading button:hover .eq-name {translate:none}
+.ip-equipment .eq-figure {cursor:pointer;border-radius:0;clip-path:none}
+.ip-equipment .eq-figure img,.ip-equipment .eq-details {transition:none;scale:1;translate:none;opacity:1}
+.ip-equipment .eq-figure .eq-inspect {
+ inset:auto 14px 14px auto;translate:none;scale:1;opacity:1;pointer-events:auto;
+ background:var(--ink);color:white;width:auto;height:auto;border-radius:3px;
+ flex-direction:row;padding:12px 16px;box-shadow:none
+}
+.ip-equipment .eq-inspect-label {max-width:none}
+.ip-contact .contactIntro {
+ background:linear-gradient(90deg,#061431f5,#061431bc),url(/grid.webp) center 46%/cover;align-items:end
+}
+.ip-contact .contactIntro h1 {margin-bottom:0}
+.ip-contact .brief {margin:var(--space) 0;border-radius:0;box-shadow:none;background:white}
+.ip-contact .brief-rail {background:var(--ink)}
+.ip-contact .brief-panel {animation:none}
+.ip-contact .contactOffices {background:#f4f6f8}
+@media(max-width:940px){
+ .mca-inner .split {grid-template-columns:1fr;gap:30px}
+ .mca-inner .ip-brand {width:min(34vw,136px);top:26px}
+ .mca-inner :is(.intro,.contactIntro,.ip-mast) {padding-top:112px}
+ .mca-inner .wrap h1 {font-size:clamp(36px,10vw,62px);margin:18px 0}
+ .mca-inner .wrap h2:not(.eq-heading,.brief h2) {font-size:clamp(30px,7.8vw,46px)}
+ .ip-about .intro>img {min-height:0;width:calc(100% + 2 * var(--gutter));height:auto;margin:8px calc(-1 * var(--gutter)) calc(-1 * var(--space))}
+ .ip-about .line img {margin-top:26px}
+ .ip-solutions .intro>div:after {margin-top:28px}
+ .ip-equipment .ip-mast .eq-intro {width:100%}
+ .ip-mast img {position:static;transform:none;width:100%;max-height:290px;margin-top:28px}
+ .ip-equipment .eq-page .eq-name {font-size:clamp(20px,5.6vw,30px)}
+ .ip-equipment .eq-figure {padding-bottom:58px;box-sizing:content-box}
+ .ip-equipment .eq-figure img {height:calc(100% - 68px);top:4px}
+ .ip-equipment .eq-figure .eq-inspect {bottom:8px;right:8px}
+ .ip-contact .contactIntro h1 {margin-bottom:0}
+ .ip-contact .brief {margin:32px 0}
+}
+.mca-inner .wrap h1,.ip-about #offices :is(h2,h3),.ip-solutions #delivery h2 {color:white}
+.ip-solutions .story:last-child {padding-bottom:var(--space)}
+.ip-solutions .bp:not([data-entered]) .bp-stage>svg,.ip-solutions .bp:not([data-entered]) .bp-hotspot {opacity:1;translate:none}
+.ip-contact .brief-rail li>* {color:#becce4}
+@media(max-width:1024px){
+ body:has(.mca-inner) footer div:has(> #floating-actions) {position:static;width:124px;height:auto;margin:24px 0;box-shadow:none}
+ body:has(.mca-inner) footer #floating-actions {position:static;opacity:1;visibility:visible;translate:none;pointer-events:auto}
+}
+
+.ip-solutions .bp .bp-panel b,.ip-solutions .bp figcaption small {color:#c8dcff;opacity:1}
+.ip-solutions .bp .bp-modes i {opacity:1}
