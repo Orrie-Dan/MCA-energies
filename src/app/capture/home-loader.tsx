@@ -1,4 +1,3 @@
-import { homeMotion } from './home-motion'
 import { useEffect, useRef } from 'react'
 
 // Outlines from public/reversed.svg, in its original coordinate system.
@@ -11,46 +10,54 @@ export default function HomeLoader() {
 
   useEffect(() => {
     const screen = overlay.current
-    const photo = document.querySelector<HTMLImageElement>('.mca-home-photo img')
-    const cleanup = homeMotion(screen)
+    const root = document.documentElement
+    const motion = matchMedia('(prefers-reduced-motion: reduce)')
     const events = new AbortController()
     const { signal } = events
-    const skip = () => {
-      screen.classList.add('is-ready')
-      screen.dispatchEvent(new Event('mca-skip'))
-    }
-    if (matchMedia('(prefers-reduced-motion:reduce)').matches || scrollY || location.hash ||
-        document.documentElement.hasAttribute('data-routed')) {
-      skip()
-      return cleanup
-    }
-    for (const event of ['scroll','wheel','pointerdown','focusin','keydown','touchstart']) {
-      window.addEventListener(event,skip,{ once:true, passive:true, signal })
-    }
-
-    // The CSS clock starts at first paint. Avoid replaying the writing during hydration.
-    const elapsed = Number(screen.getAnimations()[0]?.currentTime ?? 0)
-    const phone = matchMedia('(max-width:767px)').matches
-    if (phone) {
-      for (const stroke of screen.querySelector('.mca-writing').getAnimations({subtree:true})) {
-        stroke.updatePlaybackRate(1.45)
-      }
-    }
-    const reveal = () => {
-      if (!signal.aborted && !screen.classList.contains('is-ready'))
-        screen.dispatchEvent(new Event('mca-ready'))
-    }
-    const remaining = Math.max(0,1850-elapsed)
-    const timer = window.setTimeout(reveal, phone ? remaining/1.45 : remaining)
-    const limit = window.setTimeout(skip, Math.max(0, 4000-elapsed))
-    // Start decoding immediately without blocking the exit on a stalled download.
-    photo?.decode().catch(()=>{})
-    return () => {
+    let frame = 0
+    const finish = () => {
       events.abort()
-      clearTimeout(timer)
-      clearTimeout(limit)
-      cleanup()
+      cancelAnimationFrame(frame)
+      screen.classList.add('is-ready')
     }
+    if (motion.matches || scrollY || location.hash || root.hasAttribute('data-routed') ||
+        root.hasAttribute('data-intro-seen') || !screen.getAnimations().length) {
+      finish()
+      return
+    }
+    try { sessionStorage.setItem('mca-intro-seen', '1') } catch {}
+    for (const event of ['scroll','wheel','pointerdown','focusin','keydown','touchstart']) {
+      window.addEventListener(event, finish, { passive:true, signal })
+    }
+    motion.addEventListener('change', finish, { signal })
+    document.querySelector<HTMLImageElement>('.ih-cover .ih-photo')?.decode().catch(()=>{})
+
+    // Keep the original pen timing and aperture without the old scroll effects.
+    const writing = screen.querySelector<SVGGElement>('.mca-writing')
+    const aperture = screen.querySelector<SVGGElement>('.mca-window')
+    const wordmark = screen.querySelector<SVGSVGElement>('.mca-intro')
+    const phone = matchMedia('(max-width:767px)').matches
+    const elapsed = Number(screen.getAnimations()[0].currentTime ?? 0)
+    if (phone) {
+      for (const stroke of writing.getAnimations({subtree:true})) stroke.updatePlaybackRate(1.45)
+    }
+    const start = performance.now() + Math.max(0,1850-elapsed)/(phone ? 1.45 : 1)
+    const reveal = (now:number) => {
+      const time = (now-start)*(phone ? 1.4 : 1)
+      if (time >= 1400 || !wordmark.clientWidth) return finish()
+      if (time >= 0) {
+        aperture.setAttribute('opacity',String(Math.min(1,time/180)))
+        writing.style.opacity = String(Math.max(0,1-time/320))
+        // Centre the vertical stroke of the C as the logo opens onto the hero.
+        const t = Math.min(1,Math.max(0,(time-230)/1160))
+        const k = t < .5 ? 4*t**3 : 1-4*(1-t)**3
+        const scale = (1+Math.max(innerWidth,innerHeight)*1683/(68*wordmark.clientWidth))**k
+        aperture.setAttribute('transform',`translate(839.5 214) scale(${scale}) translate(${-839.5+183.5*k} ${-214+73*k})`)
+      }
+      frame = requestAnimationFrame(reveal)
+    }
+    frame = requestAnimationFrame(reveal)
+    return finish
   }, [])
 
   return (

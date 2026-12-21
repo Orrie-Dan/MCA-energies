@@ -1,3 +1,4 @@
+import HomeLoader from '../capture/home-loader'
 import IndustrialHome from '../capture/industrial-home'
 import { local, type PageProps } from '../local'
 
@@ -8,5 +9,5 @@ export function generateMetadata({params}:PageProps) {
 }
 
 export default function Home({params}:PageProps){
- return <IndustrialHome locale={params.locale}/>
+ return <><HomeLoader/><IndustrialHome locale={params.locale}/></>
 }

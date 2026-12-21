@@ -1,3 +1,4 @@
+html[data-intro-seen] .mca-home-loader {display:none}
 .industrial {
  --edge:max(6vw,(100vw - 1480px)/2);
  --space:clamp(64px,7vw,130px);
