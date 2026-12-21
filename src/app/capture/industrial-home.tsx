@@ -14,7 +14,7 @@ export default function IndustrialHome({locale}:{locale:Locale}) {
  ].map(([text,description])=>({text:t(text),description:t(description)}))
 
  const featured=items.filter(p=>p.featured||p.id==='transformers')
- return <div className="industrial">
+ return <div className="industrial" lang={locale}>
   <section className="ih-cover">
    <img className="ih-brand" src="/reversed.svg" alt="MCA Energies"/>
    <img className="ih-photo" src="/1920.webp" alt="" fetchPriority="high"/>
@@ -41,13 +41,13 @@ export default function IndustrialHome({locale}:{locale:Locale}) {
    </a>)}</div>
   </section>
   <section className="ih-engineering">
-   <div className="ih-strip"><img loading="lazy" src="/engineering.webp" alt=""/><img loading="lazy" src="/service.webp" alt=""/></div>
+   <div className="ih-strip"><img loading="lazy" src="/engineering.webp" alt=""/></div>
    <h2>{t("From design to operation")}</h2>
    <div className="ih-columns">{process.map((step,i)=><div key={step.text}><b>0{i+1}</b><h3>{step.text}</h3><p>{step.description}</p></div>)}</div>
   </section>
   <section className="ih-products">
    <h2>{t("Featured equipment")}</h2>
-   <div className="ih-gallery">{featured.map(p=><a key={p.id} href={base+'equipment/#'+p.id}>
+   <div className="ih-gallery">{featured.map(p=><a data-product={p.id} key={p.id} href={base+'equipment/#'+p.id}>
     <img loading="lazy" src={p.render+'-960.webp'} alt={p.renderAlt}/>
     <h3>{p.name}</h3><p>{p.application}</p>
    </a>)}</div>
@@ -57,8 +57,8 @@ export default function IndustrialHome({locale}:{locale:Locale}) {
    <div><small>{t("Delivery models")}</small><h2>{t("How we work")}</h2>
    <p>{t("Choose who finances, owns and operates the plant. We also offer rental and maintenance contracts.")}</p>
    <a href={base+'solutions/#delivery'}>{t("Compare delivery models")}</a></div>
-   <div>{models.map(([name,text],i)=><div className="ih-row" key={name}>
-    <b>0{i+1}</b><div><h3>{t(name)}</h3><p>{t(text)}</p></div>
+   <div className="ih-terms">{models.map(([name,text],i)=><div className="ih-row" key={name}>
+    <b>0{i+1}</b><h3>{t(name)}</h3><p>{t(text)}</p>
    </div>)}</div>
   </section>
   <section className="ih-split ih-offices">
