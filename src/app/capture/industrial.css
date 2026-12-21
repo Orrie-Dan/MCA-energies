@@ -31,14 +31,20 @@
 .ih-solutions,.ih-products {background:#dce1e6;color:var(--ink)}
 .industrial .ih-row {display:flex;align-items:baseline;gap:24px;padding:22px 0;border-top:1px solid color-mix(in srgb,currentColor 30%,transparent)}
 .ih-row:after {margin-left:auto}
-.ih-row b,.ih-columns b {color:#94bbff}
+.ih-row b,.ih-steps b {color:#94bbff}
 .ih-solutions b {color:var(--mca-blue)}
-.industrial .ih-engineering {padding-top:0}
-.ih-strip {margin:0 calc(-1 * var(--edge)) 5vw}
-.ih-strip img {width:100%;display:block;height:clamp(340px,39vw,840px);object-fit:cover;object-position:40% 24%}
-.ih-columns {display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;margin-top:55px}
-.ih-columns>div {border-top:1px solid #ffffff50;padding-top:18px}
-.ih-columns h3 {margin-top:22px}
+.ih-lead {align-items:end;grid-template-columns:1.12fr 1fr;gap:5vw}
+.industrial .ih-lead p {margin:0}
+.ih-solutions img {display:block;width:100%;aspect-ratio:2.15;object-fit:cover;object-position:center 12%;margin:clamp(30px,3.5vw,60px) 0}
+.ih-index {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5vw}
+.industrial .ih-index a {display:grid;grid-template-columns:auto 1fr auto;gap:18px}
+.industrial .ih-engineering {display:grid;grid-template-columns:1fr 1.14fr;column-gap:6vw;align-items:center}
+.ih-engineering img {grid-column:2;grid-row:1/3;width:100%;height:100%;min-height:0;object-fit:cover;object-position:32% center}
+.ih-engineering h2 {align-self:end}
+.ih-steps {align-self:start;margin-top:36px}
+.ih-steps>div {border-top:1px solid #ffffff50;padding:22px 0;display:grid;grid-template-columns:auto 1fr;column-gap:24px;align-items:baseline}
+.ih-steps>div:last-child {padding-bottom:0}
+.ih-steps p {grid-column:2}
 .ih-products {background:#f1f4f7}
 .ih-gallery {grid-template-columns:1fr 1fr;gap:40px 6vw;margin:40px 0 50px}
 .ih-gallery a {display:block;font-weight:400}
@@ -55,17 +61,30 @@
 
 .industrial:lang(fr) h1 {font-size:clamp(56px,6.6vw,114px);max-width:13.4ch;text-shadow:0 2px 16px #04142f99}
 .industrial .ih-close:before {background:linear-gradient(90deg,#061431 20%,transparent 74%),linear-gradient(0deg,#061431,transparent 22%)}
-.ih-solutions>div:first-child {min-width:0;display:grid;grid-template-rows:auto auto auto 1fr}
 .ih-solutions p {font-weight:400}
-.ih-solutions img {object-fit:cover;margin:40px 0 0 calc(-1 * var(--edge));width:calc(100% + var(--edge));height:calc(100% - 40px);min-height:390px}
 .ih-gallery [data-product=solar] img,.ih-gallery [data-product=container] img {transform:translateY(2%)}
 .industrial .ih-models {grid-template-columns:1fr 2fr;gap:5vw}
 .ih-terms .ih-row {display:grid;grid-template-columns:auto 1fr 1.25fr;align-items:center;padding:28px 0}
 .ih-terms h3+p {margin:0;font-size:17px}
 .ih-terms h3 {font-size:clamp(23px,2vw,34px)}
+@media(min-width:901px) and (max-width:1150px){
+ .industrial .ih-engineering {display:block}
+ .ih-engineering img {display:block;aspect-ratio:2.5;height:auto;margin-top:32px}
+ .ih-steps {display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+ .ih-steps>div {display:block;padding-bottom:0}
+ .ih-steps h3 {margin-top:12px}
+}
 @media(max-width:900px){
- .ih-split,.ih-columns,.ih-gallery {grid-template-columns:1fr;gap:34px}
+ .ih-split,.ih-gallery {grid-template-columns:1fr;gap:34px}
  .industrial {font-size:17px}
+ .ih-lead {gap:20px}
+ .ih-index {grid-template-columns:1fr}
+ .industrial .ih-index a {gap:12px}
+ .ih-solutions img {aspect-ratio:1.5}
+ .industrial .ih-engineering {display:block}
+ .ih-engineering img {display:block;aspect-ratio:1.45;height:auto;margin-top:28px;object-position:28% center}
+ .ih-steps {margin-top:28px}
+ .ih-steps>div {column-gap:16px}
  .industrial h1 {font-size:clamp(47px,13vw,82px)}
  .industrial h2 {font-size:clamp(34px,8vw,54px)}
  .industrial .ih-cover {min-height:94svh;padding-bottom:7svh; padding-top:140px}
@@ -75,22 +94,15 @@
  .ih-actions {gap:22px;align-items:start;flex-direction:column}
  .industrial .ih-row {gap:14px;padding:20px 0}
  .industrial .ih-models {grid-template-columns:1fr;gap:36px}
- .ih-solutions>div:first-child {display:block}
- .ih-solutions img {display:block;aspect-ratio:1.5;margin-top:28px;width:100vw;height:auto;min-height:0}
- .ih-strip img {object-position:28% center}
  .industrial:lang(fr) h1 {font-size:clamp(34px,10.4vw,74px);line-height:1.04}
  .industrial:lang(fr) h2 {font-size:clamp(30px,8.6vw,50px)}
  .industrial .ih-cover p {font-size:clamp(17px,4.6vw,20px);line-height:1.42;max-width:36ch}
  .industrial .ih-intro {padding-top:40px;gap:22px}
- .ih-columns {margin-top:32px;gap:24px}
  .ih-gallery {margin:32px 0}
  .ih-terms .ih-row {grid-template-columns:28px 1fr;gap:8px}
  .ih-terms p {grid-column:2}
  .ih-terms h3+p {font-size:16px}
- .ih-strip {display:block;margin-bottom:40px}
- .ih-strip img {height:62vw}
 
- .ih-columns h3 {margin-top:10px}
  .ih-close .ih-photo {width:100%;mask-image:none;object-position:82% center}
  .industrial .ih-close {padding-top:56vw}
  .industrial .ih-close:before {background:linear-gradient(transparent 15%,#061431bb 41%,#061431 85%)}

@@ -30,20 +30,20 @@ export default function IndustrialHome({locale}:{locale:Locale}) {
    <div><p>{t("Rent generators to keep your site running until the grid arrives, or build a permanent plant for long-term demand.")}</p>
    <a href={base+'equipment/'}>{t("View equipment")}</a></div>
   </section>
-  <section className="ih-split ih-solutions">
-   <div><small>{t("Power solutions")}</small>
-    <h2>{t("Power generation and supply")}</h2>
+  <section className="ih-solutions">
+   <div className="ih-split ih-lead"><div><small>{t("Power solutions")}</small>
+    <h2>{t("Power generation and supply")}</h2></div>
     <p>{t("Explore options for powering a remote mine, covering peak demand on a utility grid or cutting diesel use at an industrial site.")}</p>
-    <img loading="lazy" src="/industrial/plant.webp" alt=""/>
    </div>
-   <div>{solutions.map((s,i)=><a className="ih-row" key={s.id} href={base+'solutions/#'+s.id}>
+   <img loading="lazy" src="/industrial/plant.webp" alt=""/>
+   <div className="ih-index">{solutions.map((s,i)=><a className="ih-row" key={s.id} href={base+'solutions/#'+s.id}>
     <b>0{i+1}</b><div><h3>{t(s.title)}</h3><p>{t(s.summary)}</p></div>
    </a>)}</div>
   </section>
   <section className="ih-engineering">
-   <div className="ih-strip"><img loading="lazy" src="/industrial/engineering.webp" alt=""/></div>
    <h2>{t("From design to operation")}</h2>
-   <div className="ih-columns">{process.map((step,i)=><div key={step.text}><b>0{i+1}</b><h3>{step.text}</h3><p>{step.description}</p></div>)}</div>
+   <img loading="lazy" src="/industrial/engineering.webp" alt=""/>
+   <div className="ih-steps">{process.map((step,i)=><div key={step.text}><b>0{i+1}</b><h3>{step.text}</h3><p>{step.description}</p></div>)}</div>
   </section>
   <section className="ih-products">
    <h2>{t("Featured equipment")}</h2>
