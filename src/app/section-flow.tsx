@@ -77,7 +77,7 @@ const targets = [
 
 function setupEffects() {
   const elements = Array.from(document.querySelectorAll<HTMLElement>(targets)).filter(el =>
-    !el.closest('.home-hero,#how-we-work,.eq-panel,.brief,.equipment-view,.bp-bar,[data-home-count]') &&
+    !el.closest('.industrial,.home-hero,#how-we-work,.eq-panel,.brief,.equipment-view,.bp-bar,[data-home-count]') &&
     !el.querySelector('[data-home-word],[data-home-count]') &&
     (!el.parentElement?.closest('article,address,.model') || el.matches('img,video,.media-tile-media')) && !el.parentElement?.closest('.media-tile-media') &&
     (el.matches('img,video,.media-tile-media') || !!el.textContent?.trim())

@@ -1,0 +1,75 @@
+.industrial {
+ --edge:max(6vw,(100vw - 1480px)/2);
+ --space:clamp(64px,7vw,130px);
+ --ink:#061431;
+ background:var(--ink);color:white;font:400 18px/1.5 var(--font-body);
+}
+.industrial section {padding:var(--space) var(--edge);position:relative;isolation:isolate}
+.industrial :is(h1,h2,h3,p){margin:0;color:inherit;text-wrap:pretty}
+.industrial :is(h1,h2,h3){font:500 clamp(38px,4.2vw,72px)/1.05 var(--font-002);letter-spacing:-.05em;text-wrap:balance}
+.industrial h1 {font-size:clamp(66px,7.7vw,136px);max-width:10ch;line-height:.97}
+.industrial h3 {font-size:clamp(22px,1.8vw,32px);letter-spacing:-.035em;line-height:1.15}
+.industrial p {font:inherit;max-width:48ch;opacity:.84;margin-top:20px}
+.industrial h3+p {margin-top:8px;font-size:16px}
+.industrial small,.industrial b {font:600 13px/1.4 var(--font-002);letter-spacing:.12em;text-transform:uppercase}
+.industrial small {display:flex;align-items:center;gap:14px;margin-bottom:25px}
+.industrial small:before {content:"";width:36px;height:2px;background:#ff8649}
+.industrial a {color:inherit;font-weight:600;text-decoration:none;display:inline-flex;gap:18px;align-items:center}
+.industrial a:after,.ih-gallery h3:after {content:"\2197";font:400 24px/1 var(--font-body)}
+.industrial a:hover h3,.industrial a:hover:not(:has(h3)){text-decoration:underline;text-underline-offset:5px}
+.industrial p+a:not(.ih-row),.ih-actions {margin-top:34px}
+.industrial .ih-button {background:white;color:var(--ink);padding:16px 24px;border-radius:3px}
+.industrial .ih-cover {min-height:92svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:165px;padding-bottom:8svh}
+.ih-brand {position:absolute;top:32px;width:180px}
+.ih-photo,.industrial :is(.ih-cover,.ih-close):before {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% center;z-index:-2}
+.industrial :is(.ih-cover,.ih-close):before {content:"";background:linear-gradient(90deg,#03132cec,transparent 85%),linear-gradient(0deg,#061431,transparent 54%);z-index:-1}
+.ih-actions {display:flex;gap:36px;align-items:center;flex-wrap:wrap}
+.industrial .ih-cover p,.ih-intro p {font-size:clamp(20px,1.6vw,26px);max-width:40ch;opacity:1}
+.ih-split,.ih-gallery {display:grid;grid-template-columns:1fr 1.12fr;gap:8vw}
+.industrial .ih-intro {padding-top:5vw}
+.ih-intro p {margin:0}
+.ih-solutions,.ih-products {background:#dce1e6;color:var(--ink)}
+.ih-solutions img {width:100%;margin-top:44px;aspect-ratio:1/1;object-fit:cover}
+.industrial .ih-row {display:flex;align-items:baseline;gap:24px;padding:22px 0;border-top:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+.ih-row:after {margin-left:auto}
+.ih-row b,.ih-columns b {color:#94bbff}
+.ih-solutions b {color:var(--mca-blue)}
+.industrial .ih-engineering {padding-top:0}
+.ih-strip {display:grid;grid-template-columns:55% 45%;margin:0 calc(-1 * var(--edge)) 5vw}
+.ih-strip img {width:100%;height:31vw;object-fit:cover}
+.ih-columns {display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;margin-top:55px}
+.ih-columns>div {border-top:1px solid #ffffff50;padding-top:18px}
+.ih-columns h3 {margin-top:22px}
+.ih-products {background:#f1f4f7}
+.ih-gallery {grid-template-columns:1fr 1fr;gap:40px 6vw;margin:40px 0 50px}
+.ih-gallery a {display:block;font-weight:400}
+.ih-gallery a:after {display:none}
+.ih-gallery img {width:100%;aspect-ratio:2;object-fit:contain}
+.ih-gallery h3 {display:flex;justify-content:space-between;border-top:1px solid #a7b2c1;padding-top:20px;margin-top:16px}
+.ih-products>a {color:var(--mca-blue)}
+.ih-models {background:var(--mca-blue)}
+.ih-offices {align-items:center}
+.ih-offices svg {width:100%}
+.ih-offices div>p+a {margin-top:40px}
+.ih-close h2 {max-width:16ch}
+.ih-close .ih-photo {width:60%;left:auto;mask-image:linear-gradient(90deg,transparent,black 50%)}
+@media(max-width:900px){
+ .ih-split,.ih-columns,.ih-gallery {grid-template-columns:1fr;gap:34px}
+ .industrial {font-size:17px}
+ .industrial h1 {font-size:clamp(47px,13vw,82px)}
+ .industrial h2 {font-size:clamp(34px,8vw,54px)}
+ .industrial .ih-cover {min-height:94svh;padding-bottom:7svh; padding-top:140px}
+ .ih-brand {width:min(34vw,136px);top:26px}
+ .ih-cover .ih-photo {object-position:66% center}
+ .industrial .ih-cover:before {background:linear-gradient(#04132f88,#06143124 16%,#06143199 32%,#061431dc 65%,#061431)}
+ .ih-actions {gap:22px;align-items:start;flex-direction:column}
+ .industrial .ih-row {gap:14px;padding:20px 0}
+ .ih-solutions img {aspect-ratio:1.5;margin-top:28px}
+ .ih-strip {display:block;margin-bottom:40px}
+ .ih-strip img {height:65vw}
+ .ih-strip img+img {display:none}
+ .ih-columns h3 {margin-top:10px}
+ .ih-close .ih-photo {width:100%;mask-image:none;opacity:.55}
+ .industrial .ih-close {padding-top:42vw}
+ .industrial .ih-close:before {background:linear-gradient(transparent,#061431 80%)}
+}

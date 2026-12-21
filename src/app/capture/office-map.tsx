@@ -176,3 +176,16 @@ export default function OfficeMap({ locale, offices, href, mapLabel, timeLabel, 
     </div>
   )
 }
+
+export function StaticMap({dubai,abidjan}:{dubai:string;abidjan:string}) {
+  const {far}=dots([])
+  return <svg viewBox="0 0 820 760" aria-hidden="true">
+    <path d={far} stroke="#48638e" strokeWidth="6" strokeLinecap="round"/>
+    <path d="M160 346Q420 50 753 148" fill="none" stroke="#adc9ff" strokeWidth="2"/>
+    {[[160,346,abidjan],[753,148,dubai]].map(([x,y,name])=>
+      <g key={name} transform={`translate(${x} ${y})`}>
+        <circle r="11" fill="#ff8649"/>
+        <text y="-25" textAnchor="middle" fill="white" fontSize="30">{name}</text>
+      </g>)}
+  </svg>
+}
