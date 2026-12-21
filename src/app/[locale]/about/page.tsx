@@ -17,10 +17,10 @@ export default function About({params}:PageProps) {
         <p>{t("We help utilities, mines and industrial sites secure power while they build, expand or upgrade their facilities.")}</p>
         <a className="action primary" href={base+'solutions/'}>{t("Explore solutions")}</a>
       </div>
-      <img src="/engineering.webp" alt={t("Engineers checking plans at a power plant construction site")} />
+      <img src="/industrial/engineering.webp" alt={t("Engineers checking plans at a power plant construction site")} />
     </section>
     <section className="split line">
-      <div><h2>{t("Planning for the life of a plant")}</h2><img loading="lazy" src="/service.webp" alt=""/></div>
+      <div><h2>{t("Planning for the life of a plant")}</h2><img loading="lazy" src="/industrial/service.webp" alt=""/></div>
       <div>
         <h3>{t("Reliable supply")}</h3>
         <p>{t("We start with the demand at the site, the fuel available and the connection to the grid. These determine which engines, solar systems or batteries fit the project.")}</p>

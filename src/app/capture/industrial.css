@@ -22,7 +22,7 @@
 .industrial .ih-cover {min-height:92svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:165px;padding-bottom:8svh}
 .ih-brand {position:absolute;top:32px;width:180px}
 .ih-photo,.industrial :is(.ih-cover,.ih-close):before {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% center;z-index:-2}
-.industrial :is(.ih-cover,.ih-close):before {content:"";background:linear-gradient(90deg,#03132ce0,#03132c90 34%,transparent 71%),linear-gradient(0deg,#061431,transparent 34%);z-index:-1}
+.industrial :is(.ih-cover,.ih-close):before {content:"";background:linear-gradient(90deg,#03132ce0,#03132ca8 42%,#03132c77 57%,transparent 77%),linear-gradient(0deg,#061431,transparent 34%);z-index:-1}
 .ih-actions {display:flex;gap:36px;align-items:center;flex-wrap:wrap}
 .industrial .ih-cover p,.ih-intro p {font-size:clamp(20px,1.6vw,26px);max-width:40ch;opacity:1}
 .ih-split,.ih-gallery {display:grid;grid-template-columns:1fr 1.12fr;gap:8vw}
@@ -35,7 +35,7 @@
 .ih-solutions b {color:var(--mca-blue)}
 .industrial .ih-engineering {padding-top:0}
 .ih-strip {margin:0 calc(-1 * var(--edge)) 5vw}
-.ih-strip img {width:100%;height:clamp(340px,36vw,690px);object-fit:cover;object-position:50% 40%}
+.ih-strip img {width:100%;display:block;height:clamp(340px,39vw,840px);object-fit:cover;object-position:40% 24%}
 .ih-columns {display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;margin-top:55px}
 .ih-columns>div {border-top:1px solid #ffffff50;padding-top:18px}
 .ih-columns h3 {margin-top:22px}
@@ -55,7 +55,7 @@
 
 .industrial:lang(fr) h1 {font-size:clamp(56px,6.6vw,114px);max-width:13.4ch;text-shadow:0 2px 16px #04142f99}
 .industrial .ih-close:before {background:linear-gradient(90deg,#061431 20%,transparent 74%),linear-gradient(0deg,#061431,transparent 22%)}
-.ih-solutions>div:first-child {display:grid;grid-template-rows:auto auto auto 1fr}
+.ih-solutions>div:first-child {min-width:0;display:grid;grid-template-rows:auto auto auto 1fr}
 .ih-solutions p {font-weight:400}
 .ih-solutions img {object-fit:cover;margin:40px 0 0 calc(-1 * var(--edge));width:calc(100% + var(--edge));height:calc(100% - 40px);min-height:390px}
 .ih-gallery [data-product=solar] img,.ih-gallery [data-product=container] img {transform:translateY(2%)}
@@ -70,14 +70,14 @@
  .industrial h2 {font-size:clamp(34px,8vw,54px)}
  .industrial .ih-cover {min-height:94svh;padding-bottom:7svh; padding-top:140px}
  .ih-brand {width:min(34vw,136px);top:26px}
- .ih-cover .ih-photo {object-position:72% center}
- .industrial .ih-cover:before {background:linear-gradient(#04132f88,transparent 24%,#061431aa 44%,#061431dc 72%,#061431)}
+ .ih-cover .ih-photo {object-position:78% center}
+ .industrial .ih-cover:before {background:linear-gradient(#04132fc7,transparent 22%,#061431aa 44%,#061431dc 72%,#061431)}
  .ih-actions {gap:22px;align-items:start;flex-direction:column}
  .industrial .ih-row {gap:14px;padding:20px 0}
  .industrial .ih-models {grid-template-columns:1fr;gap:36px}
  .ih-solutions>div:first-child {display:block}
- .ih-solutions img {display:block;aspect-ratio:1.55;margin-top:28px;width:100vw;height:auto;min-height:0}
- .ih-strip img {object-position:38% center}
+ .ih-solutions img {display:block;aspect-ratio:1.5;margin-top:28px;width:100vw;height:auto;min-height:0}
+ .ih-strip img {object-position:28% center}
  .industrial:lang(fr) h1 {font-size:clamp(34px,10.4vw,74px);line-height:1.04}
  .industrial:lang(fr) h2 {font-size:clamp(30px,8.6vw,50px)}
  .industrial .ih-cover p {font-size:clamp(17px,4.6vw,20px);line-height:1.42;max-width:36ch}
@@ -88,10 +88,10 @@
  .ih-terms p {grid-column:2}
  .ih-terms h3+p {font-size:16px}
  .ih-strip {display:block;margin-bottom:40px}
- .ih-strip img {height:65vw}
+ .ih-strip img {height:62vw}
 
  .ih-columns h3 {margin-top:10px}
- .ih-close .ih-photo {width:100%;mask-image:none;object-position:45% center}
+ .ih-close .ih-photo {width:100%;mask-image:none;object-position:82% center}
  .industrial .ih-close {padding-top:56vw}
  .industrial .ih-close:before {background:linear-gradient(transparent 15%,#061431bb 41%,#061431 85%)}
 }

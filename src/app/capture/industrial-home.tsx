@@ -17,7 +17,7 @@ export default function IndustrialHome({locale}:{locale:Locale}) {
  return <div className="industrial" lang={locale}>
   <section className="ih-cover">
    <img className="ih-brand" src="/reversed.svg" alt="MCA Energies"/>
-   <img className="ih-photo" src="/1920.webp" alt="" fetchPriority="high"/>
+   <img className="ih-photo" src="/industrial/hall.webp" alt="" fetchPriority="high"/>
    <h1>{t("Power for West Africa")}</h1>
    <p>{t("MCA Energies designs, builds and operates power plants for utilities, mines and industrial sites.")}</p>
    <div className="ih-actions">
@@ -34,21 +34,21 @@ export default function IndustrialHome({locale}:{locale:Locale}) {
    <div><small>{t("Power solutions")}</small>
     <h2>{t("Power generation and supply")}</h2>
     <p>{t("Explore options for powering a remote mine, covering peak demand on a utility grid or cutting diesel use at an industrial site.")}</p>
-    <img loading="lazy" src="/plant.webp" alt=""/>
+    <img loading="lazy" src="/industrial/plant.webp" alt=""/>
    </div>
    <div>{solutions.map((s,i)=><a className="ih-row" key={s.id} href={base+'solutions/#'+s.id}>
     <b>0{i+1}</b><div><h3>{t(s.title)}</h3><p>{t(s.summary)}</p></div>
    </a>)}</div>
   </section>
   <section className="ih-engineering">
-   <div className="ih-strip"><img loading="lazy" src="/engineering.webp" alt=""/></div>
+   <div className="ih-strip"><img loading="lazy" src="/industrial/engineering.webp" alt=""/></div>
    <h2>{t("From design to operation")}</h2>
    <div className="ih-columns">{process.map((step,i)=><div key={step.text}><b>0{i+1}</b><h3>{step.text}</h3><p>{step.description}</p></div>)}</div>
   </section>
   <section className="ih-products">
    <h2>{t("Featured equipment")}</h2>
    <div className="ih-gallery">{featured.map(p=><a data-product={p.id} key={p.id} href={base+'equipment/#'+p.id}>
-    <img loading="lazy" src={p.render+'-960.webp'} alt={p.renderAlt}/>
+    <img loading="lazy" src={p.render+'-960.webp'} srcSet={p.render+'-960.webp 960w, '+p.render+'.webp 1774w'} sizes="(max-width: 900px) 80vw, min(37vw, 640px)" alt={p.renderAlt}/>
     <h3>{p.name}</h3><p>{p.application}</p>
    </a>)}</div>
    <a href={base+'equipment/'}>{t("View all equipment")}</a>
@@ -70,7 +70,7 @@ export default function IndustrialHome({locale}:{locale:Locale}) {
    <StaticMap dubai={t('Dubai')} abidjan={t('Abidjan')}/>
   </section>
   <section className="ih-close">
-   <img className="ih-photo" loading="lazy" src="/grid.webp" alt=""/>
+   <img className="ih-photo" loading="lazy" src="/industrial/grid.webp" alt=""/>
    <small>{t("GET IN TOUCH")}</small>
    <h2>{t("How much power do you need?")}</h2>
    <p>{t("Tell us where your site is, how much power you need in MW and when you need it. If available, include local fuel options and your grid connection date.")}</p>

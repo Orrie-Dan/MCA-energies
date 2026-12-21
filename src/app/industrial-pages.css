@@ -31,13 +31,13 @@
 .mca-inner .split+.split {margin-top:0}
 .mca-inner :focus-visible {outline:3px solid #ff8649;outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
 .mca-inner :is(section[id],.eq-row[id]) {scroll-margin-top:88px}
-.ip-about .intro>img {width:calc(100% + var(--gutter));height:100%;min-height:370px;object-position:32% center}
+.ip-about .intro>img {width:calc(100% + var(--gutter));height:100%;min-height:370px;object-position:29% center}
 .ip-about .line img {margin-top:40px}
 .ip-about #offices,.ip-solutions .mist {background:var(--mca-blue);color:white}
 .ip-about #offices h3 {padding-top:20px;border-top:1px solid #ffffff70}
 .ip-solutions .intro {align-items:start}
 .ip-solutions .intro>div:after {
- content:"";display:block;margin-top:38px;aspect-ratio:1.9;background:url(/plant.webp) center 60%/cover
+ content:"";display:block;margin-top:38px;aspect-ratio:1.65;background:url(/industrial/plant.webp) center 20%/cover
 }
 .ip-solutions .index a {border-color:#ffffff50;font-size:clamp(17px,1.38vw,24px)}
 .ip-solutions .story:nth-child(even) {background:#f4f6f8}
@@ -63,7 +63,7 @@
 }
 .ip-equipment .eq-inspect-label {max-width:none}
 .ip-contact .contactIntro {
- background:linear-gradient(90deg,#061431f5,#061431bc),url(/grid.webp) center 46%/cover;align-items:end
+ background:linear-gradient(90deg,#061431f5,#061431bc),url(/industrial/grid.webp) 80% 54%/cover;align-items:end
 }
 .ip-contact .contactIntro h1 {margin-bottom:0}
 .ip-contact .brief {margin:var(--space) 0;border-radius:0;box-shadow:none;background:white}
