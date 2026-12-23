@@ -5,7 +5,7 @@ declare const __PUBLIC_FILES__: string[]
 const files = new Set(__PUBLIC_FILES__)
 
 export type PageProps = {params:{locale:Locale}}
-const review=process.env.MCA_REVIEW==='1' || process.env.NODE_ENV==='development'
+export const review=process.env.MCA_REVIEW==='1' || process.env.NODE_ENV==='development'
 export const bilingual=review || content.nativeApproved
 export function documentUrl(locale:Locale,id:string) {
  const doc=content.documents[locale+'/'+id]

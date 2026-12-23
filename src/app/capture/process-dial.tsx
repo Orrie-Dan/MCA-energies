@@ -14,7 +14,7 @@ type Props = {
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
-// "How we work": a full-screen stage pinned (CSS sticky) over a tall runway.
+// Project stages: a full-screen stage pinned (CSS sticky) over a tall runway.
 // Scrolling the runway fills the ring; each step takes an equal share of it
 // and becomes active as the arc reaches its node. Styles: "Process dial" in
 // style.css. Without JavaScript the steps render as a plain list.
@@ -69,7 +69,7 @@ export default function ProcessDial({ steps, title, intro, eyebrow, link, hint, 
       <div className="pd-stage">
         <div className="pd-copy">
           <p className="pd-eyebrow">{eyebrow}</p>
-          <h3 className="pd-title">{title}</h3>
+          <h2 className="pd-title">{title}</h2>
           <p className="pd-intro" data-home-intro="">{intro}</p>
           <p className="pd-count" aria-hidden="true">
             <span className="pd-count-now" key={active}>{pad(active + 1)}</span>
@@ -99,7 +99,7 @@ export default function ProcessDial({ steps, title, intro, eyebrow, link, hint, 
                 <li key={step.name} data-side={side}
                     data-state={i < active ? 'done' : i === active ? 'on' : undefined}
                     style={{ left: (50 + 48 * x).toFixed(2) + '%', top: (50 + 48 * y).toFixed(2) + '%' }}>
-                  <button type="button" onClick={() => go(i)} aria-current={i === active ? 'step' : undefined}>
+                  <button type="button" aria-label={`${i+1} · ${step.name}`} onClick={() => go(i)} aria-current={i === active ? 'step' : undefined}>
                     <span className="pd-dot">{i + 1}</span>
                     <span className="pd-node-label">{step.name}</span>
                   </button>

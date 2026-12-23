@@ -5,7 +5,7 @@ import type {Locale} from './catalogue'
 export function LocaleLink({locale,bilingual}:{locale:Locale;bilingual:boolean}){
  const other=locale==='en'?'fr':'en'
  const pathname=usePathname()
- const [href,setHref]=useState('/'+other+'/')
+ const [href,setHref]=useState(pathname.replace(/^\/(en|fr)\//,'/'+other+'/'))
  function paired(){
    const url=new URL(location.href)
    url.pathname=url.pathname.replace(/^\/(en|fr)\//,'/'+other+'/')
@@ -105,18 +105,28 @@ export function Navigation(){
   function menuClick(e:Event){
     if((e.target as Element).closest('a,[data-menu-close]'))hide()
   }
-  function escape(e:KeyboardEvent){
-    if(e.key==='Escape'&&isOpen()){hide();toggle.focus()}
+  function menuKey(e:KeyboardEvent){
+    if(!isOpen())return
+    if(e.key==='Escape'){hide();toggle.focus();return}
+    if(e.key!=='Tab')return
+    const first=menu.querySelector<HTMLAnchorElement>('a[href]')
+    if(e.shiftKey && (document.activeElement===first || document.activeElement===menu)){
+      e.preventDefault()
+      toggle.focus()
+    } else if(!e.shiftKey && document.activeElement===toggle){
+      e.preventDefault()
+      first?.focus()
+    }
   }
   toggle.addEventListener('click',flip)
   menu.addEventListener('click',menuClick)
   scrim?.addEventListener('click',hide)
-  document.addEventListener('keydown',escape)
+  document.addEventListener('keydown',menuKey)
   return ()=>{
     toggle.removeEventListener('click',flip)
     menu.removeEventListener('click',menuClick)
     scrim?.removeEventListener('click',hide)
-    document.removeEventListener('keydown',escape)
+    document.removeEventListener('keydown',menuKey)
     clearTimeout(settle)
     page.forEach(el=>{el.inert=false})
     delete root.dataset.menu

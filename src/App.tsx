@@ -10,7 +10,11 @@ import * as equipment from './app/[locale]/equipment/page'
 import * as about from './app/[locale]/about/page'
 import * as contact from './app/[locale]/contact/page'
 
-const pages = { '':home, 'solutions/':solutions, 'equipment/':equipment, 'about/':about, 'contact/':contact }
+import { newsPages } from './app/news'
+import * as projects from './app/projects'
+
+const pages:Record<string,typeof about> = { ...newsPages, '':home, 'solutions/':solutions, 'equipment/':equipment, 'about/':about, 'contact/':contact }
+if (projects.hasProjects) pages['projects/'] = projects
 const locales:Locale[] = bilingual ? ['en','fr'] : ['en']
 export const paths = locales.flatMap(locale => Object.keys(pages).map(slug => '/' + locale + '/' + slug))
 

@@ -102,20 +102,12 @@ export default function EquipmentRows({ locale, items, pdfs, labels }:
               <p className="eq-application">{item.application}</p>
               {first ? <dl>{item.specs.map(spec =>
                 <div key={spec.label}><dt>{spec.label}</dt><dd>{formatSpec(spec.value, locale)}</dd></div>
-              )}</dl> : <span/>}
+              )}</dl> : null}
               <div className="equipmentActions">
                 <EquipmentViewer locale={locale} item={item}/>
-                {item.model && <button type="button" className="eq-3d" onClick={event => {
-                  event.currentTarget.closest('.eq-row')?.querySelector('.equipment-open')
-                    ?.dispatchEvent(new CustomEvent('viewer-open', { detail:'3d' }))
-                }}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-                    <path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z"/><path d="M4 7.4l8 4.6 8-4.6M12 12v9.2"/>
-                  </svg>{fr ? 'Explorer en 3D' : 'Explore in 3D'}
-                </button>}
                 <a className="action primary" href={enquiryPath(locale, item.id)}
                   aria-label={labels.requestAbout + ' ' + item.name}>{labels.request}</a>
-                {pdf ? <a href={pdf} download>{labels.datasheet}</a> : <small>{labels.pending}</small>}
+                {pdf ? <a href={pdf} download>{labels.datasheet}</a> : first && <small>{labels.pending}</small>}
               </div>
             </div>
           </div>
@@ -142,13 +134,6 @@ function InspectFigure({ item, label, engine, loading }:
     setBusy(false)
     if (!el?.isConnected || el.closest("[inert]")) return
     el?.closest('.eq-row')?.querySelector<HTMLButtonElement>('.equipment-open')?.click()
-    // The viewer returns focus to its own (hidden) trigger; send it to the badge.
-    const watcher = new MutationObserver(() => {
-      if (document.querySelector('dialog.equipment-view')) return
-      watcher.disconnect()
-      requestAnimationFrame(() => el?.querySelector<HTMLButtonElement>('.eq-inspect')?.focus({ preventScroll:true }))
-    })
-    watcher.observe(document.body, { childList:true })
   }
 
   return <figure className="eq-figure" ref={figure} data-busy={busy ? '' : undefined}
@@ -160,7 +145,7 @@ function InspectFigure({ item, label, engine, loading }:
       aria-busy={busy}>
       <span className="eq-inspect-icon" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
-          <circle cx="10" cy="10" r="6.5"/><path d="M15 15l5.5 5.5M7 10h6M10 7v6"/>
+          <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>
         </svg>
       </span>
       <span className="eq-inspect-label" aria-hidden="true">{busy ? loading : label}</span>

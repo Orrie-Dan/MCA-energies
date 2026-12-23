@@ -46,3 +46,21 @@ Approved documents go in public/datasheets/en or public/datasheets/fr only after
 - An intentionally invalid staging-only TypeScript file caused a failed build. Hashes for both review equipment pages and published data stayed unchanged. The fixture was retired after testing.
 - Native approval, actual staff acceptance, live hosting and all document checks remain outstanding.
 
+
+## News and insights
+
+Edit content/news.json directly. These articles are separate from the visual editor. Copy an entry and set a unique lowercase hyphenated slug, ISO date, image path relative to public starting with / and approved set to false. Each language array contains category, headline, summary and one or more paragraphs in order. Use existing category names to group stories.
+
+Run npm run build:review to preview both languages. Review dates and copy are illustrative. Verify the publication date, wording, translations and image rights before setting approved to true. Run npm run build for the normal export. It excludes drafts from the article data, pages and links. The newest approved article leads the news page and the three most recent appear on the homepage. With no approved articles the section stays hidden. Images under public are always copied, so keep confidential assets outside public.
+
+## Projects and credentials
+
+The partners and certifications section is disabled on Home and About in both exports. Set `credentialsEnabled` to true in `content/references.json` to restore it without changing individual approvals.
+
+Edit `content/references.json`. Projects are currently disabled in both exports. Set `projectsEnabled` to true to restore the review page, navigation and homepage cards. The separate publication controls still apply. The supplied examples illustrate the layout. Leave them marked `example: true` and replace them with separate records for real projects. Run `npm run build:review` to see drafts in both languages. Review exports contain draft data, so keep private names, documents and confidential details out of the file. Only use images and logos cleared for public distribution in `public/`.
+
+The current client brief excludes project specifics. Keep `projectPublicationAllowed` false until the client changes that instruction. Even with permission, only entries with `approved: true` and `example: false` appear in a normal build. Partner and certification records use the same two per-entry flags independently of project permission. With no eligible records, the corresponding sections and project navigation disappear.
+
+For each project use a unique lowercase hyphenated `id` and a site-relative image path. The first two entries in display order appear on Home. Supply English and French titles, the site requirement, MCA’s actual scope, sector, location, capacity with units, technology, delivery model and verified outcome. Leave undisclosed facts empty. For anonymised cases, check that the image, file name, ID and other details cannot identify the client.
+
+For a partner, confirm the relationship and permission to use the name and logo. For a certification, confirm the issuing body, covered entity, scope and validity. Include those details in the approved text and withdraw expired records. Keep approval evidence separately. Review Home, About, Projects and the menu after each change, then run `npm run build` for the normal export.

@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "temporary-power",
+    "approved": false,
+    "date": "2026-12-22",
+    "image": "/container.webp",
+    "en": [
+      "Planning",
+      "When should a site switch from rental power to a permanent plant?",
+      "A grid connection date tells only part of the story. The first question is how much electricity the site will need at each stage of construction.",
+      "A mine may bring pumps online months before its processing equipment arrives. A phased rental plan lets the site add generators as demand grows.",
+      "Before the permanent supply takes over, identify which loads can stop during the changeover and which need continuous power. That list helps the project team agree on a handover sequence."
+    ],
+    "fr": [
+      "Planification",
+      "Quand passer de la location à une centrale permanente ?",
+      "La date de raccordement ne suffit pas. Il faut estimer les besoins électriques à chaque étape du chantier.",
+      "Une mine peut démarrer ses pompes bien avant la livraison des machines de traitement. La location progressive permet alors de suivre la demande.",
+      "Avant la bascule, identifiez les équipements qui peuvent être arrêtés et ceux qui exigent une alimentation continue. Cette liste aide à organiser la mise en service."
+    ]
+  },
+  {
+    "slug": "solar-after-sunset",
+    "approved": false,
+    "date": "2026-12-18",
+    "image": "/solar.webp",
+    "en": [
+      "Engineering",
+      "Where does solar power go after sunset?",
+      "At a remote site, the value of a battery depends on when the plant needs electricity.",
+      "Compare the daily load curve with solar production. If the midday output exceeds demand, a battery can store the surplus for the evening shift.",
+      "If daytime machinery already consumes the full output, little remains to store. Reviewing actual shift patterns can reveal whether moving flexible loads to daylight hours would help."
+    ],
+    "fr": [
+      "Ingénierie",
+      "Comment utiliser le solaire après le coucher du soleil ?",
+      "Sur un site isolé, l’intérêt du stockage dépend des horaires de consommation.",
+      "Comparez la courbe de charge avec la production solaire. Si la production dépasse la demande à midi, une batterie peut stocker cet excédent pour le soir.",
+      "Si les machines absorbent toute la production, il reste peu à stocker. Les horaires de travail indiquent quelles tâches pourraient être déplacées en journée."
+    ]
+  },
+  {
+    "slug": "maintenance",
+    "approved": false,
+    "date": "2026-12-11",
+    "image": "/industrial/service.webp",
+    "en": [
+      "Operations",
+      "Planning maintenance around a production schedule",
+      "Taking an engine offline starts with a review of the loads the remaining units will carry.",
+      "Site teams can compare the next service window with planned production peaks. A quieter shift may offer enough spare capacity for an inspection.",
+      "For a longer overhaul, check parts availability and lead times before reserving the outage. The site can then decide whether it needs temporary generation while the engine is out of service."
+    ],
+    "fr": [
+      "Exploitation",
+      "Adapter la maintenance au calendrier de production",
+      "Avant d’arrêter un moteur, il faut évaluer la charge que reprendront les autres groupes.",
+      "Comparez les créneaux de maintenance aux pics de production. Une période creuse peut libérer la capacité nécessaire à une inspection.",
+      "Pour une révision majeure, vérifiez les délais de livraison des pièces avant de fixer la date. Le site pourra alors évaluer ses besoins en production temporaire."
+    ]
+  }
+]

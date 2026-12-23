@@ -1,0 +1,81 @@
+{
+  "projectsEnabled": false,
+  "credentialsEnabled": false,
+  "projectPublicationAllowed": false,
+  "projects": [
+    {
+      "id": "temporary-supply",
+      "example": true,
+      "approved": false,
+      "image": "/container.webp",
+      "en": {
+        "title": "Power during plant construction",
+        "sector": "Industry",
+        "location": "",
+        "capacity": "",
+        "technology": "Containerised generators",
+        "delivery": "Power rental",
+        "need": "A site needs electricity before its permanent plant is ready.",
+        "scope": "Size the temporary supply for the construction programme and plan how to relocate the generators after commissioning.",
+        "outcome": ""
+      },
+      "fr": {
+        "title": "Alimenter un chantier avant la mise en service",
+        "sector": "Industrie",
+        "location": "",
+        "capacity": "",
+        "technology": "Groupes électrogènes en conteneur",
+        "delivery": "Location",
+        "need": "Le site a besoin d’électricité avant la mise en service de la centrale permanente.",
+        "scope": "Dimensionner la production temporaire selon le calendrier des travaux et prévoir le transfert des groupes après la mise en service.",
+        "outcome": ""
+      }
+    },
+    {
+      "id": "remote-generation",
+      "example": true,
+      "approved": false,
+      "image": "/solar.webp",
+      "en": {
+        "title": "Solar power for a remote mine",
+        "sector": "Mining",
+        "location": "",
+        "capacity": "",
+        "technology": "Solar PV, batteries and diesel generators",
+        "delivery": "",
+        "need": "A mine beyond the grid needs to reduce diesel consumption while supplying power through the night.",
+        "scope": "Compare the mine’s hourly demand with daytime solar output to size the battery storage and plan when to run the generators.",
+        "outcome": ""
+      },
+      "fr": {
+        "title": "L’énergie solaire pour une mine isolée",
+        "sector": "Mines",
+        "location": "",
+        "capacity": "",
+        "technology": "Photovoltaïque, batteries et groupes diesel",
+        "delivery": "",
+        "need": "Une mine hors réseau cherche à réduire sa consommation de gazole tout en assurant son alimentation la nuit.",
+        "scope": "Comparer la demande horaire de la mine à la production solaire en journée pour dimensionner les batteries et planifier le fonctionnement des groupes.",
+        "outcome": ""
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "kind": "partner",
+      "example": true,
+      "approved": false,
+      "logo": "",
+      "en": {"name": "Technology partners", "detail": "Awaiting permission to publish partner names and logos."},
+      "fr": {"name": "Partenaires technologiques", "detail": "Publication des noms et logos en attente d’autorisation."}
+    },
+    {
+      "kind": "certification",
+      "example": true,
+      "approved": false,
+      "logo": "",
+      "en": {"name": "Certifications", "detail": "Awaiting confirmation of the issuer, scope and validity of each certificate."},
+      "fr": {"name": "Certifications", "detail": "Organisme émetteur, périmètre et validité de chaque certificat à confirmer."}
+    }
+  ]
+}
