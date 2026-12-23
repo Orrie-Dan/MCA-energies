@@ -3,6 +3,7 @@ import { App, paths } from './App'
 import './app/globals.css'
 import './app/capture/ditto.css'
 import './app/style.css'
+import './app/industrial-pages.css'
 
 const root = document.getElementById('root')!
 const path = location.pathname

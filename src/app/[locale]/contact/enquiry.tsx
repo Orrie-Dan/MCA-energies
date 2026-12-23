@@ -1,3 +1,4 @@
+import { capacities, timings, readPlan } from '../../site-plan'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 
 const endpoint = process.env.NEXT_PUBLIC_ENQUIRY_URL
@@ -27,8 +28,6 @@ const needs = [
     starters:['Connect a plant to the grid.','A feasibility study for a new site.','Not sure where to start.']}
 ] as const
 type Need = typeof needs[number]['id']
-const capacities = ['Under 1 MW','1–10 MW','10–50 MW','Over 50 MW','Not sure yet']
-const timings = ['As soon as possible','Within 6 months','6–12 months','Planning ahead']
 const steps = ['Your need','The site','Your details']
 
 function NeedArt({id}:{id:Need}) {
@@ -81,6 +80,12 @@ export default function Enquiry({options,countries,words}:Props) {
       const item = options.find(o=>o.id===id)?.id || ''
       setSelected(item)
       if (item) setNeed('equipment')
+    }
+    const plan=readPlan(new URLSearchParams(location.search))
+    if (plan) {
+      setTiming(plan.timing)
+      setCapacity(plan.capacity)
+      setNotes(plan.notes)
     }
     sync()
     window.addEventListener('popstate',sync)

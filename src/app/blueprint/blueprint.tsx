@@ -91,7 +91,7 @@ export function Blueprint(props:Props) {
   const [selected,setSelected] = useState<Selection>(
     props.initialPart ? {part:props.initialPart} : startMode?.part ? {part:startMode.part} : modes.length ? {mode:true} : {part:parts[0]?.id})
   const [focus,setFocus] = useState<string>()
-  const [paused,setPaused] = useState(false)
+  const [paused,setPaused] = useState(!bare)
   const [offscreen,setOffscreen] = useState(false)
   const [entered,setEntered] = useState(false)
   const [playing,setPlaying] = useState(false)

@@ -1,3 +1,5 @@
+import { articles } from '../news'
+import { hasProjects } from '../projects'
 import Tile from "./components/tile";
 import Tile2 from "./components/tile2";
 import MediaTile from "./components/media-tile";
@@ -21,9 +23,18 @@ const ListRow2_styles = [
 ];
 export function Frame({locale,children}:{locale:Locale;children:React.ReactNode}){
  const {base,t}=local(locale)
+ const previews=['hall','plant','engineering','service','grid','engineering']
  const profile=documentUrl(locale,'profile')
  const ListRow_data=[['Home',''],['Solutions','solutions/'],['About us','about/'],['Equipment','equipment/'],['Offices','about/#offices'],['Contact us','contact/']].map(([name,url])=>({label:t(name),href:base+url,target:'_self'}))
- const ListRow2_data=[ListRow_data[2],{label:t('How we work'),href:base+'solutions/#delivery'},ListRow_data[4],ListRow_data[5]].map(d=>({...d,label2:d.label}))
+ if(hasProjects){
+   ListRow_data.splice(4,0,{label:locale==='fr'?'Projets':'Projects',href:base+'projects/',target:'_self'})
+   previews.splice(4,0,'plant')
+ }
+ if(articles.length){
+   ListRow_data.splice(5,0,{label:locale==='fr'?'Actualités':'News',href:base+'news/',target:'_self'})
+   previews.splice(5,0,'power-poster')
+ }
+ const ListRow2_data=[ListRow_data[2],{label:t('How we work'),href:base+'solutions/#delivery'},...ListRow_data.slice(4)].map(d=>({...d,label2:d.label}))
  const ListRow3_data=ListRow_data.map(d=>({...d,label2:d.label}))
  return (
     <>
@@ -72,7 +83,7 @@ export function Frame({locale,children}:{locale:Locale;children:React.ReactNode}
                         </li>
                       </ul>
                       <ul className="w-[18.125rem] block col-start-[span_1] col-end-[span_1] [list-style-type:disc] list-outside max-md:w-68.5 max-md:[grid-column-start:initial] max-md:[grid-column-end:initial] md:max-lg:w-89 2xl:w-112.5" data-ditto-id="interaction-next-slide-4">
-                        {ListRow2_data.map((d, i) => <ListRow2 key={i} d={d} styles={ListRow2_styles[i]} />)}
+                        {ListRow2_data.map((d, i) => <ListRow2 key={i} d={d} styles={ListRow2_styles[i] ?? ListRow2_styles[1]} />)}
                       </ul>
                       <ul className="w-[18.125rem] block col-span-full [list-style-type:disc] list-outside max-md:w-68.5 max-md:[grid-column-start:initial] max-md:[grid-column-end:initial] md:max-lg:w-182 2xl:w-112.5" data-ditto-id="style-div-116">
                         <li className="flex pr-4 flex-col max-md:mt-6 md:max-lg:mt-16" data-ditto-id="style-div-35">
@@ -146,7 +157,9 @@ export function Frame({locale,children}:{locale:Locale;children:React.ReactNode}
             </div>
             <nav aria-label={t("Main Navigation")}>
               <ol className="menu-drawer-links">
-                {ListRow_data.map((d,i)=><li key={d.href} style={{'--i':i} as React.CSSProperties}><a href={d.href}><span aria-hidden="true">{String(i+1).padStart(2,'0')}</span>{d.label}</a></li>)}
+                {ListRow_data.map((d,i)=><li key={d.href} style={{'--i':i} as React.CSSProperties}><a href={d.href}><span aria-hidden="true">{String(i+1).padStart(2,'0')}</span>{d.label}
+                  <i className="drawer-preview" aria-hidden="true" style={{'--preview':'url(/industrial/'+previews[i]+'.webp)'} as React.CSSProperties}/>
+                </a></li>)}
               </ol>
             </nav>
             <div className="menu-drawer-foot">

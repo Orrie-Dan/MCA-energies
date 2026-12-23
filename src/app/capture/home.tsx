@@ -15,7 +15,6 @@ import { local, bilingual, documentUrl } from '../local'
 import { offices, solutions, models } from '../content'
 import type { Locale } from '../catalogue'
 import { LocaleLink, Navigation } from '../shell'
-import { SolutionBlueprint } from '../blueprint/solutions'
 const Tile_styles = [
     { className: "h-full" },
     { className: "h-[6.9rem] max-md:h-24 2xl:h-[10.6875rem]" },
@@ -57,7 +56,6 @@ export function CapturedHome({locale}:{locale:Locale}){
  const MediaTile_data=solutions.slice(0,5).map((v,i)=>({
    ariaLabel:(i+1)+' of 5',id:'splide01-slide0'+(i+1),kind:'link',kind2:'image',
    href:base+'solutions/#'+v.id,imgSrc:'/'+v.image+'.webp',label:t(v.title),label2:t(serviceCopy[i] || v.summary),
-   media:<SolutionBlueprint id={v.id} t={t} bare/>
  }))
  const featured=items.filter(p=>p.featured||p.id==='transformers')
  const MediaTile2_data=featured.map((p,i)=>({
@@ -167,14 +165,14 @@ export function CapturedHome({locale}:{locale:Locale}){
                   </div>
                 </div>
               </div>
-              <div className="block py-26 [font-family:'Space_Grotesk',_'Space_Grotesk_Fallback'] bg-border max-md:py-16 md:max-lg:py-20">
+              <div data-band="figures" className="block py-26 [font-family:'Space_Grotesk',_'Space_Grotesk_Fallback'] bg-border max-md:py-16 md:max-lg:py-20">
                 <div className="block px-15 max-md:max-w-309.5 max-lg:px-5 2xl:max-w-480" data-ditto-id="style-div-94" id="ac1f11fa-a8c0-4ec6-adee-5150fd3b87b4">
                   <div className="grid gap-y-16 gap-x-5 grid-cols-4 max-md:gap-y-10 max-md:grid-cols-2">
                     {Tile_data.map((d, i) => <Tile key={i} d={d} styles={Tile_styles[i]} />)}
                   </div>
                 </div>
               </div>
-              <div className="block my-16 py-26 overflow-hidden bg-border max-lg:my-12 2xl:my-18" id="6804a41e-a03b-43d5-bb3e-e774068d44f0">
+              <div data-band="delivery" className="block my-16 py-26 overflow-hidden bg-border max-lg:my-12 2xl:my-18" id="6804a41e-a03b-43d5-bb3e-e774068d44f0">
                 <div className="block">
                   <div className="flex px-[3.1875rem] justify-center max-lg:px-5 2xl:px-15">
                     <div className="block relative z-10 max-w-450">
@@ -196,7 +194,7 @@ export function CapturedHome({locale}:{locale:Locale}){
                   </div>
                 </div>
               </div>
-              <div className="block px-15 max-md:max-w-309.5 max-lg:px-5 2xl:max-w-480" id="394d7025-2342-482c-972a-2e11ef140a90">
+              <div className="block px-15 max-md:max-w-309.5 max-lg:px-5 2xl:max-w-480" data-band="solutions" id="394d7025-2342-482c-972a-2e11ef140a90">
                 <div className="block py-26 max-lg:py-16">
                   <div className="flex mb-16 justify-between items-center gap-4 max-lg:mb-12">
                     <div className="w-full block max-md:max-w-309.5 2xl:max-w-480" data-ditto-id="style-link-2">
@@ -274,7 +272,7 @@ export function CapturedHome({locale}:{locale:Locale}){
                   </div>
                 </div>
               </div>
-              <div className="block px-15 max-md:max-w-309.5 max-lg:px-5 2xl:max-w-480" id="28822ee0-6ea3-4b04-8450-e0b719b512e3">
+              <div className="block px-15 max-md:max-w-309.5 max-lg:px-5 2xl:max-w-480" data-band="equipment" id="28822ee0-6ea3-4b04-8450-e0b719b512e3">
                 <div className="block py-26 max-lg:py-16" data-ditto-id="interaction-p">
                   <div className="flex mb-16 justify-between items-center gap-4 max-lg:mb-12">
                     <div className="w-full block max-md:max-w-309.5 2xl:max-w-480" data-ditto-id="style-link-3">
@@ -354,7 +352,7 @@ export function CapturedHome({locale}:{locale:Locale}){
                   </div>
                 </div>
               </div>
-              <div className="block px-15 max-md:max-w-309.5 max-lg:px-5 2xl:max-w-480" id="a7c1e826-c063-4328-ba12-a5e39b3599e4">
+              <div className="block px-15 max-md:max-w-309.5 max-lg:px-5 2xl:max-w-480" data-band="offices" id="a7c1e826-c063-4328-ba12-a5e39b3599e4">
                 <div className="block py-26 max-lg:py-16" data-ditto-id="style-splide04">
                   <div className="flex mb-16 justify-between items-center gap-4 max-lg:mb-12">
                     <div className="w-full block max-md:max-w-309.5 2xl:max-w-480" data-ditto-id="interaction-splide04-list">
