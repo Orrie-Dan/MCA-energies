@@ -177,13 +177,15 @@ html[data-intro-seen] .mca-home-loader {display:none}
 @media(prefers-reduced-motion:no-preference) {
  .drawer-preview {transition:opacity .2s}
 }
-.ih-cover .ih-playback {position:absolute;right:var(--edge);bottom:8svh;width:44px;height:44px;display:grid;place-items:center;border:1px solid #ffffff80;border-radius:50%;background:#061431cc;color:white;cursor:pointer}
-.ih-cover .ih-playback:focus-visible {outline:3px solid white;outline-offset:4px}
-@media(max-width:900px){
- .ih-cover .ih-playback {bottom:calc(7svh - 9px)}
- .ih-cover .ih-actions a:last-child {max-width:calc(100% - 56px)}
-}
 @media(prefers-reduced-motion:reduce){
- .ih-cover .ih-playback {display:none}
  .ih-cover video {transition:none}
+}
+
+@media (prefers-reduced-motion:no-preference) {
+ .ih-cover {overflow:clip}
+ .ih-cover > img.ih-photo {animation:plant-approach 4.8s ease-out both;transform-origin:60% 42%}
+}
+@keyframes plant-approach {
+ from {transform:scale(1)}
+ to {transform:scale(1.035)}
 }

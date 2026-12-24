@@ -1,7 +1,6 @@
 import { Latest } from '../news'
 import { FeaturedProjects, Credentials } from '../projects'
 import ProcessDial from './process-dial'
-import { HeroPlayback } from './hero-playback'
 import { local } from '../local'
 import type { Locale } from '../catalogue'
 import { solutions, models, offices } from '../content'
@@ -28,7 +27,6 @@ export default function IndustrialHome({locale}:{locale:Locale}) {
   <section className="ih-cover">
    <img className="ih-brand" src="/reversed.svg" alt="MCA Energies"/>
    <img className="ih-photo" src="/industrial/power-poster.webp" alt="" fetchPriority="high"/>
-   <HeroPlayback fr={fr}/>
    <h1>{t("Power for West Africa")}</h1>
    <p>{t("MCA Energies designs, builds and operates power plants for utilities, mines and industrial sites.")}</p>
    <div className="ih-actions">
